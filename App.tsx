@@ -83,7 +83,22 @@ function App(): React.JSX.Element {
       );
       setPlaces(nearbyPlaces);
     } catch (err: any) {
-      Alert.alert('Error', err.message || 'Failed to fetch location');
+      if (err.message?.includes('Location services are disabled')) {
+        Alert.alert(
+          'Enable Location Accuracy',
+          'Please turn on Location Accuracy to get your current location.',
+          [
+            {
+              text: 'Open Settings',
+              onPress: () => LocationModule.openLocationSettings(),
+            },
+            {
+              text: 'Cancel',
+              style: 'cancel'
+            }
+          ]);
+      }
+      else { Alert.alert('Error', err.message || 'Failed to fetch location'); }
     }
   };
 
