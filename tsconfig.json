@@ -3,6 +3,6 @@
   "compilerOptions": {
     "types": ["jest"],
   },
-  "include": ["**/*.ts", "**/*.tsx"],
+  "include": ["**/*.ts", "**/*.tsx", "android/app/src/main/java/com/nearbyplacesapp/modules/LocationModule.kt"],
   "exclude": ["**/node_modules", "**/Pods"]
 }

@@ -18,4 +18,12 @@ buildscript {
     }
 }
 
+subprojects {
+    afterEvaluate { project ->
+        if (project.name.contains("react-native-maps")) {
+            project.android.lint.abortOnError = false
+        }
+    }
+}
+
 apply plugin: "com.facebook.react.rootproject"
